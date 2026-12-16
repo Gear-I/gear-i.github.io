@@ -22,44 +22,6 @@ const REPO_ICONS = {
 };
 const DEFAULT_REPO_ICON = '📦';
 
-// Maps GitHub's repo.language values to Simple Icons slugs (simpleicons.org)
-// for the small tech-logo icon on each project row. Unmapped languages just
-// skip the icon — add more entries here as needed.
-const LANGUAGE_ICONS = {
-    'JavaScript': 'javascript',
-    'TypeScript': 'typescript',
-    'Python': 'python',
-    'Java': 'openjdk',
-    'C': 'c',
-    'C++': 'cplusplus',
-    'C#': 'csharp',
-    'Go': 'go',
-    'Rust': 'rust',
-    'Ruby': 'ruby',
-    'PHP': 'php',
-    'Swift': 'swift',
-    'Kotlin': 'kotlin',
-    'Dart': 'dart',
-    'HTML': 'html5',
-    'CSS': 'css3',
-    'Shell': 'gnubash',
-    'PowerShell': 'powershell',
-    'Jupyter Notebook': 'jupyter',
-    'Vue': 'vuedotjs',
-    'R': 'r',
-    'Perl': 'perl',
-    'Scala': 'scala',
-    'Lua': 'lua',
-    'Dockerfile': 'docker',
-    'Objective-C': 'apple',
-};
-
-function languageIconHTML(language) {
-    const slug = language && LANGUAGE_ICONS[language];
-    if (!slug) return '';
-    return `<img class="lang-icon" src="https://cdn.simpleicons.org/${slug}" alt="${language}" title="${language}" onerror="this.remove()" />`;
-}
-
 async function fetchGitHubRepos() {
     const projectList = document.querySelector('.projects-list');
     const repoCountEl = document.getElementById('stat-repos');
@@ -71,7 +33,10 @@ async function fetchGitHubRepos() {
         const repos = await response.json();
         // Show everything except explicitly hidden repos (forks included,
         // e.g. iLEAPP/ALEAPP contributions).
-        const visibleRepos = repos.filter(repo => !HIDDEN_REPOS.includes(repo.name.toLowerCase()));
+        const visibleRepos = repos
+            .filter(repo => !HIDDEN_REPOS.includes(repo.name.toLowerCase()))
+            // Own projects first, then forks; feed order is kept within each group.
+            .sort((a, b) => Number(a.fork) - Number(b.fork));
 
         if (repoCountEl) repoCountEl.textContent = visibleRepos.length;
         if (starsEl) {
@@ -82,17 +47,16 @@ async function fetchGitHubRepos() {
         projectList.innerHTML = '';
         visibleRepos.forEach(repo => {
             const details = document.createElement('details');
-            details.className = 'reveal in';
             const repoIcon = REPO_ICONS[repo.name.toLowerCase()] || DEFAULT_REPO_ICON;
             const tagsHTML = repo.topics && repo.topics.length > 0
                 ? repo.topics.map(topic => `<span class="tag">${topic}</span>`).join('')
                 : '';
             details.innerHTML = `
                 <summary>
-                    <span class="repo-summary-main">
-                        <span class="repo-icon" aria-hidden="true">${repoIcon}</span>
-                        ${repo.name}
-                        ${languageIconHTML(repo.language)}
+                    <span class="repo-icon" aria-hidden="true">${repoIcon}</span>
+                    <span class="repo-text">
+                        <span class="repo-name">${repo.name}</span>
+                        <span class="repo-meta">${[repo.language, repo.fork && 'Fork'].filter(Boolean).join(' · ')}</span>
                     </span>
                 </summary>
                 <div class="db">
@@ -105,7 +69,7 @@ async function fetchGitHubRepos() {
         });
     } catch (error) {
         console.error('Error fetching data through proxy:', error);
-        projectList.innerHTML = '<p style="color: var(--slate); font-size: 0.85rem;">Failed to load project items.</p>';
+        projectList.innerHTML = '<p style="color: var(--muted);">Failed to load project items.</p>';
     }
 }
 document.addEventListener('DOMContentLoaded', fetchGitHubRepos);
