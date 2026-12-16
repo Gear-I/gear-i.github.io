@@ -60,8 +60,10 @@ function renderRepos(repos) {
         visibleRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
 
     const projectList = document.querySelector('.projects-list');
-    // Keep any row the visitor has already opened open when live data arrives.
+    // When live data arrives, keep opened rows open and keyboard focus in place.
     const openRepos = new Set(Array.from(projectList.querySelectorAll('details[open]'), d => d.dataset.repo));
+    const focused = projectList.contains(document.activeElement) ? document.activeElement : null;
+    const focusedRepo = focused && focused.closest('details').dataset.repo;
     projectList.replaceChildren(...visibleRepos.map(repo => {
         const details = document.createElement('details');
         details.dataset.repo = repo.name;
@@ -69,6 +71,11 @@ function renderRepos(repos) {
         details.innerHTML = repoRowHTML(repo);
         return details;
     }));
+    if (focused) {
+        const row = Array.from(projectList.children).find(d => d.dataset.repo === focusedRepo);
+        const target = row && row.querySelector(focused.tagName);
+        if (target) target.focus({ preventScroll: true });
+    }
 }
 
 async function loadRepos() {
