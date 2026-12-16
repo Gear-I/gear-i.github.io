@@ -1,20 +1,16 @@
 // ── GitHub repos: saved snapshot first, then live data via the Cloudflare Worker proxy ──
 
-// Repos to exclude from the portfolio display (case-insensitive match on repo name).
+// Forks are never shown. Owned repos listed here are left out too
+// (case-insensitive match on repo name).
 // These stay public on GitHub — they're just not shown here.
 // Add more names to this list to hide additional repos.
-const HIDDEN_REPOS = ['gear-i.github.io', 'ileapp', 'aleapp', 'dleapp', 'plaso', 'velociraptor'];
+const HIDDEN_REPOS = ['gear-i.github.io'];
 
 // Per-repo icon shown next to the name (case-insensitive match on repo name).
 // Add an entry here any time you want a specific repo to get its own icon —
 // anything not listed falls back to DEFAULT_REPO_ICON.
 const REPO_ICONS = {
-    'aleapp': '🤖',
-    'ileapp': '📱',
-    'dleapp': '🖥️',
     'corrobora': '🛡️',
-    'plaso': '⏱️',
-    'velociraptor': '🦖',
     'browser_ai': '🌐',
     'cyberhawk_enumerator': '🦅',
     'passgen': '🔑',
@@ -24,21 +20,20 @@ const DEFAULT_REPO_ICON = '📦';
 
 const REPO_FEED_URL = 'https://gear.ddenoon748.workers.dev';
 
-// Repo descriptions (forks included) are outside text, so escape them.
+// Feed values are outside text, so escape them.
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 }
 
 function repoRowHTML(repo) {
     const icon = REPO_ICONS[repo.name.toLowerCase()] || DEFAULT_REPO_ICON;
-    const meta = [repo.language, repo.fork && 'Fork'].filter(Boolean).join(' · ');
     const tags = (repo.topics || []).map(topic => `<span class="tag">${escapeHTML(topic)}</span>`).join('');
     return `
         <summary>
             <span class="repo-icon" aria-hidden="true">${icon}</span>
             <span class="repo-text">
                 <span class="repo-name">${escapeHTML(repo.name)}</span>
-                <span class="repo-meta">${escapeHTML(meta)}</span>
+                <span class="repo-meta">${escapeHTML(repo.language || '')}</span>
             </span>
         </summary>
         <div class="db">
@@ -50,10 +45,8 @@ function repoRowHTML(repo) {
 }
 
 function renderRepos(repos) {
-    const visibleRepos = repos
-        .filter(repo => !HIDDEN_REPOS.includes(repo.name.toLowerCase()))
-        // Own projects first, then forks; feed order is kept within each group.
-        .sort((a, b) => Number(a.fork) - Number(b.fork));
+    const visibleRepos = repos.filter(repo =>
+        !repo.fork && !HIDDEN_REPOS.includes(repo.name.toLowerCase()));
 
     document.getElementById('stat-repos').textContent = visibleRepos.length;
     document.getElementById('stat-stars').textContent =
