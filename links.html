@@ -6,8 +6,8 @@
     <meta name="description" content="Everything Dielle De Noon is sharing right now: research posts, projects, and publications in digital forensics." />
     <title>Links — Dielle De Noon</title>
     <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg" />
-    <!-- Apply the saved theme before first paint. Dark is the default. -->
-    <script>(function(){try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
+    <!-- Apply the visitor's chosen theme before first paint. Dark is the default. The old 'theme' key was saved on every visit, so it is ignored. -->
+    <script>(function(){try{if(localStorage.getItem('theme-choice')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
     <link rel="stylesheet" href="styles.css" />
     <style>
         .page { width: min(680px, 100% - 40px); margin-inline: auto; padding-bottom: 64px; }
@@ -169,7 +169,7 @@
         const root = document.documentElement;
         document.getElementById('theme-toggle').addEventListener('click', () => {
             const light = root.classList.toggle('light');
-            try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+            try { localStorage.setItem('theme-choice', light ? 'light' : 'dark'); } catch (e) {}
         });
         document.getElementById('yr').textContent = new Date().getFullYear();
     </script>
