@@ -33,6 +33,8 @@
         .link-arrow { color: var(--accent); }
         .feat-more { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; font-size: .95rem; }
         .feat-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+        /* The name already links home, so drop the duplicate link when space is tight. */
+        @media (max-width: 380px) { .masthead .back-home { display: none; } }
     </style>
 </head>
 <body>
