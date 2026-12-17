@@ -95,7 +95,8 @@ html.light .icon-moon { display: block; }
 .site-footer p { margin-top: 12px; text-wrap: balance; }
 .footer-photo { width: 64px; height: 64px; margin-inline: auto; border-radius: 50%; }
 .site-footer .footer-name { margin-top: 20px; }
-.footer-links a { white-space: nowrap; }
+/* Keep each address on one line, but let it break if enlarged text makes it too wide. */
+.footer-links a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 .site-footer .footer-updated { margin-top: 8px; font-size: .85rem; }
 
 @media (max-width: 640px) {
