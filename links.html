@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg" />
     <!-- Apply the visitor's chosen theme before first paint. Dark is the default. The old 'theme' key was saved on every visit, so it is ignored. -->
     <script>(function(){try{if(localStorage.getItem('theme-choice')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
     <style>
         .page { width: min(680px, 100% - 40px); margin-inline: auto; padding-bottom: 64px; }
         .back-home { color: var(--accent); font-weight: 600; font-size: .95rem; white-space: nowrap; }
@@ -160,10 +160,17 @@
     </div>
 
     <footer class="site-footer">
-        <div class="container footer-row">
-            <a class="back-home" href="./">← Back to the full profile</a>
-            <span id="last-updated" hidden></span>
-            <span>© <span id="yr">2026</span> Dielle De Noon</span>
+        <div class="container">
+            <img class="footer-photo" src="imgs/profile.jpg" width="64" height="64" alt="" />
+            <p class="footer-name">Dielle De Noon · Founder, Corrobora Technologies · Open-Source Developer</p>
+            <p class="footer-links">
+                <a class="text-link" href="./">Full profile</a> ·
+                <a class="text-link" href="https://www.corroboratechnologies.com/" target="_blank" rel="noopener noreferrer">corroboratechnologies.com</a> ·
+                <a class="text-link" href="https://github.com/Gear-I" target="_blank" rel="noopener noreferrer">github.com/Gear-I</a> ·
+                <a class="text-link" href="https://ddenoon.blogspot.com/" target="_blank" rel="noopener noreferrer">ddenoon.blogspot.com</a>
+            </p>
+            <p>© <span id="yr">2026</span></p>
+            <p class="footer-updated" id="last-updated" hidden></p>
         </div>
     </footer>
 
