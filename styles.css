@@ -91,10 +91,13 @@ html.light .icon-moon { display: block; }
 .feat-sub { margin-top: 10px; font-size: .95rem; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* ── Footer ── */
-.site-footer { background: var(--bg-deep); border-top: 1px solid var(--line); padding: 44px 0; font-size: .92rem; color: var(--muted); }
-.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.footer-links a:hover { color: var(--accent); }
+.site-footer { background: var(--bg-deep); border-top: 1px solid var(--line); padding: 48px 0; text-align: center; color: var(--ink); }
+.site-footer p { margin-top: 12px; text-wrap: balance; }
+.footer-photo { width: 64px; height: 64px; margin-inline: auto; border-radius: 50%; }
+.site-footer .footer-name { margin-top: 20px; }
+/* Keep each address on one line, but let it break if enlarged text makes it too wide. */
+.footer-links a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.site-footer .footer-updated { margin-top: 8px; font-size: .85rem; }
 
 @media (max-width: 640px) {
     .container { width: calc(100% - 40px); }
