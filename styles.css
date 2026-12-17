@@ -70,6 +70,25 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; text-wrap: balance; }
 .icon-moon, html.light .icon-sun { display: none; }
 html.light .icon-moon { display: block; }
 
+/* ── Translate menu ── */
+.translate { position: relative; }
+.translate summary { display: flex; align-items: center; justify-content: center; gap: 8px; list-style: none; cursor: pointer; font-size: .93rem; font-weight: 500; }
+.translate summary::-webkit-details-marker { display: none; }
+.translate-label { display: none; }
+.translate-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 1; width: 200px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgb(0 0 0 / .3); }
+.translate-menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--ink); font-size: .95rem; }
+.translate-menu a:hover { background: var(--panel); color: var(--accent); }
+.translate-menu small { display: block; margin-top: 6px; padding: 8px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+
+/* ── Headshot viewer ── */
+.expand-badge { position: absolute; right: 5%; bottom: 5%; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--ink); transition: color .15s, border-color .15s; }
+[data-expand-photo]:focus-visible { border-radius: 50%; }
+[data-expand-photo]:hover .expand-badge { color: var(--accent); border-color: var(--accent); }
+.photo-dialog { margin: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.photo-dialog::backdrop { background: rgb(4 12 20 / .82); }
+.photo-dialog img { width: min(88vw, 80vh, 600px); height: auto; }
+.photo-close { position: absolute; top: 10px; right: 10px; background: var(--surface); border: 1px solid var(--line); }
+
 /* ── Buttons ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 20px; border-radius: 9px; border: 1px solid transparent; color: var(--ink); font-weight: 650; font-size: .95rem; transition: background .15s, border-color .15s, color .15s; }
 .btn-primary { background: var(--accent-fill); color: var(--on-accent); }
@@ -107,3 +126,14 @@ html.light .icon-moon { display: block; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (min-width: 1150px) {
+    .translate summary { width: auto; padding-inline: 12px; }
+    .translate-label { display: inline; }
+}
+@media (max-width: 420px) {
+    .masthead-row { gap: 8px; }
+    .brand { gap: 8px; font-size: 1rem; }
+    .brand svg { width: 28px; height: 28px; }
+    .masthead .masthead-tools { gap: 0; }
+    .masthead-tools .icon-btn { width: 40px; }
+}

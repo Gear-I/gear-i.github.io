@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg" />
     <!-- Apply the visitor's chosen theme before first paint. Dark is the default. The old 'theme' key was saved on every visit, so it is ignored. -->
     <script>(function(){try{if(localStorage.getItem('theme-choice')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
     <style>
         .page { width: min(680px, 100% - 40px); margin-inline: auto; padding-bottom: 64px; }
         .back-home { color: var(--accent); font-weight: 600; font-size: .95rem; white-space: nowrap; }
@@ -16,7 +16,7 @@
         .masthead-tools { display: flex; align-items: center; gap: 12px; }
         .hero-bg { background: radial-gradient(60% 420px at 50% 0, var(--glow), transparent) no-repeat; }
         .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 44px 0 12px; }
-        .avatar { width: 148px; height: 148px; padding: 5px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg-deep); box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 7%, transparent); }
+        .avatar { position: relative; width: 148px; height: 148px; padding: 5px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg-deep); box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 7%, transparent); }
         .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .name { margin-top: 24px; font-size: 2.3rem; letter-spacing: -.035em; }
         .role { margin-top: 8px; color: var(--accent); font: 600 .8rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-wrap: balance; }
@@ -34,7 +34,7 @@
         .feat-more { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; font-size: .95rem; }
         .feat-more:hover { text-decoration: underline; text-underline-offset: 4px; }
         /* The name already links home, so drop the duplicate link when space is tight. */
-        @media (max-width: 380px) { .masthead .back-home { display: none; } }
+        @media (max-width: 560px) { .masthead .back-home { display: none; } }
     </style>
 </head>
 <body>
@@ -43,6 +43,20 @@
             <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="20" stroke-width="5"/><path d="m43 43 13 13" stroke-width="7"/><path d="M22 18h5a10 10 0 0 1 0 20h-5Z" stroke-width="4.5"/></svg>Dielle De Noon</a>
             <div class="masthead-tools">
                 <a class="back-home" href="./">← Full profile</a>
+                <details class="translate" data-page="https://gear-i.github.io/links.html">
+                    <summary class="icon-btn" aria-label="Translate this page" title="Translate this page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="translate-label">Translate</span></summary>
+                    <div class="translate-menu notranslate" translate="no">
+                        <a data-lang="es" lang="es" target="_blank" rel="noopener noreferrer">Español</a>
+                        <a data-lang="fr" lang="fr" target="_blank" rel="noopener noreferrer">Français</a>
+                        <a data-lang="pt" lang="pt" target="_blank" rel="noopener noreferrer">Português</a>
+                        <a data-lang="de" lang="de" target="_blank" rel="noopener noreferrer">Deutsch</a>
+                        <a data-lang="ar" lang="ar" target="_blank" rel="noopener noreferrer">العربية</a>
+                        <a data-lang="hi" lang="hi" target="_blank" rel="noopener noreferrer">हिन्दी</a>
+                        <a data-lang="zh-CN" lang="zh-CN" target="_blank" rel="noopener noreferrer">中文</a>
+                        <a data-lang="ja" lang="ja" target="_blank" rel="noopener noreferrer">日本語</a>
+                        <small>Opens in Google Translate</small>
+                    </div>
+                </details>
                 <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between dark and light theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
             </div>
         </div>
@@ -51,7 +65,7 @@
     <div class="hero-bg">
     <main class="page">
         <div class="hero">
-            <div class="avatar"><img src="imgs/profile.jpg" alt="Dielle De Noon" /></div>
+            <button type="button" class="avatar" data-expand-photo aria-haspopup="dialog" aria-label="View larger photo of Dielle De Noon"><img src="imgs/profile.jpg" alt="Dielle De Noon" /><span class="expand-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button>
             <h1 class="name">Dielle De Noon</h1>
             <div class="role">Founder, Corrobora Technologies</div>
             <p class="blurb">Everything I'm sharing right now: research posts, projects, and publications in digital forensics.</p>
@@ -174,6 +188,7 @@
         </div>
     </footer>
 
+    <script src="site.js"></script>
     <script src="blog.js?v=2"></script>
     <script>
         const root = document.documentElement;
