@@ -1,20 +1,31 @@
 // ── GitHub repos: saved snapshot first, then live data via the Cloudflare Worker proxy ──
 
-// Forks are never shown. Owned repos listed here are left out too
-// (case-insensitive match on repo name).
-// These stay public on GitHub — they're just not shown here.
-// Add more names to this list to hide additional repos.
+// The Tools list shows only digital forensics tools: the repos named here, plus
+// any repo with one of the topics below on GitHub. Names are lowercase.
+// To add a new tool, give its repo the "dfir" topic or add its name here.
+const FORENSIC_TOOLS = [
+    'corrobora',
+    'corrobora-verify',
+    'corrobora-mobile',
+    'chronoscope',
+    'chat-capture-to-html',
+    'refak-rapid-evidence-forensic-acquisition-kit-',
+];
+const FORENSIC_TOPICS = ['dfir', 'digital-forensics', 'mobile-forensics'];
+
+// Not counted in the "GitHub stars" figure. Forks aren't either.
 const HIDDEN_REPOS = ['gear-i.github.io'];
+
+function isForensicTool(repo) {
+    return FORENSIC_TOOLS.includes(repo.name.toLowerCase())
+        || (repo.topics || []).some(topic => FORENSIC_TOPICS.includes(topic));
+}
 
 // Per-repo icon shown next to the name (case-insensitive match on repo name).
 // Add an entry here any time you want a specific repo to get its own icon —
 // anything not listed falls back to DEFAULT_REPO_ICON.
 const REPO_ICONS = {
     'corrobora': '🛡️',
-    'browser_ai': '🌐',
-    'cyberhawk_enumerator': '🦅',
-    'passgen': '🔑',
-    'public-test-data': '🔍',
 };
 const DEFAULT_REPO_ICON = '📦';
 
@@ -45,19 +56,21 @@ function repoRowHTML(repo) {
 }
 
 function renderRepos(repos) {
-    const visibleRepos = repos.filter(repo =>
+    const ownedRepos = repos.filter(repo =>
         !repo.fork && !HIDDEN_REPOS.includes(repo.name.toLowerCase()));
 
-    document.getElementById('stat-repos').textContent = visibleRepos.length;
+    const tools = ownedRepos.filter(isForensicTool);
+
+    document.getElementById('stat-tools').textContent = tools.length;
     document.getElementById('stat-stars').textContent =
-        visibleRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
+        ownedRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
 
     const projectList = document.querySelector('.projects-list');
     // When live data arrives, keep opened rows open and keyboard focus in place.
     const openRepos = new Set(Array.from(projectList.querySelectorAll('details[open]'), d => d.dataset.repo));
     const focused = projectList.contains(document.activeElement) ? document.activeElement : null;
     const focusedRepo = focused && focused.closest('details').dataset.repo;
-    projectList.replaceChildren(...visibleRepos.map(repo => {
+    projectList.replaceChildren(...tools.map(repo => {
         const details = document.createElement('details');
         details.dataset.repo = repo.name;
         details.open = openRepos.has(repo.name);
