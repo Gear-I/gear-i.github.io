@@ -13,7 +13,7 @@ const FORENSIC_TOOLS = [
 ];
 const FORENSIC_TOPICS = ['dfir', 'digital-forensics', 'mobile-forensics'];
 
-// Not counted in the "Public repos" and "GitHub stars" figures. Forks aren't either.
+// Not counted in the "GitHub stars" figure. Forks aren't either.
 const HIDDEN_REPOS = ['gear-i.github.io'];
 
 function isForensicTool(repo) {
@@ -59,7 +59,9 @@ function renderRepos(repos) {
     const ownedRepos = repos.filter(repo =>
         !repo.fork && !HIDDEN_REPOS.includes(repo.name.toLowerCase()));
 
-    document.getElementById('stat-repos').textContent = ownedRepos.length;
+    const tools = ownedRepos.filter(isForensicTool);
+
+    document.getElementById('stat-tools').textContent = tools.length;
     document.getElementById('stat-stars').textContent =
         ownedRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
 
@@ -68,7 +70,7 @@ function renderRepos(repos) {
     const openRepos = new Set(Array.from(projectList.querySelectorAll('details[open]'), d => d.dataset.repo));
     const focused = projectList.contains(document.activeElement) ? document.activeElement : null;
     const focusedRepo = focused && focused.closest('details').dataset.repo;
-    projectList.replaceChildren(...ownedRepos.filter(isForensicTool).map(repo => {
+    projectList.replaceChildren(...tools.map(repo => {
         const details = document.createElement('details');
         details.dataset.repo = repo.name;
         details.open = openRepos.has(repo.name);
