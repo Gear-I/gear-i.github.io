@@ -35,7 +35,7 @@
 
         /* ── Stats ── */
         .stats-band { background: var(--band); border-block: 1px solid var(--line); }
-        .stats { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 26px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 26px; }
         .stat { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 6px 10px; }
         .stat + .stat { border-left: 1px solid var(--line); }
         .stat .icon { width: 34px; height: 34px; color: var(--accent); stroke-width: 1.5; }
@@ -119,9 +119,7 @@
             .eyebrow { justify-content: center; letter-spacing: .06em; }
             .eyebrow::before { display: none; }
             .hero-actions { justify-content: center; }
-            .stats { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
-            .stat { flex-direction: column; gap: 6px; text-align: center; }
-            .stat:nth-child(3) { border-left: 0; }
+            .stat { flex-direction: column; justify-content: flex-start; gap: 6px; text-align: center; }
             .block { padding-block: 48px; }
             .two-col, .three-col { grid-template-columns: minmax(0, 1fr); gap: 36px; }
             .projects-list { grid-template-columns: minmax(0, 1fr); }
@@ -144,7 +142,7 @@
             .portrait { width: 110px; order: 0; box-shadow: none; padding: 0; }
             .eyebrow { justify-content: flex-start; }
             .hero h1 { font-size: 28pt; margin: 6px 0; }
-            .stats { grid-template-columns: repeat(4, 1fr); padding-block: 10px; }
+            .stats { padding-block: 10px; }
             .block { padding-block: 18px; }
             .facts { margin-top: 18px; }
             .quote { padding: 14px; border: 1px solid #ccc; }
@@ -213,7 +211,6 @@
             <div class="container stats" role="group" aria-label="At a glance">
                 <div class="stat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18M12 11v3"/></svg><span><b>2+</b><small>Years in cybersecurity</small></span></div>
                 <a class="stat" href="#projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span><b id="stat-tools">--</b><small>Forensic tools</small></span></a>
-                <a class="stat" href="https://github.com/Gear-I" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span><b id="stat-stars">--</b><small>GitHub stars</small></span></a>
                 <a class="stat" href="https://www.credly.com/users/dielle-de-noon" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7M9.5 9l2 2 3-3.5"/></svg><span><b>9+</b><small>Certifications</small></span></a>
             </div>
         </div>
@@ -368,7 +365,7 @@
 
     <script src="site.js"></script>
     <script src="repos-snapshot.js?v=3"></script>
-    <script src="repos.js?v=6"></script>
+    <script src="repos.js?v=7"></script>
     <script src="blog.js?v=2"></script>
     <script>
         // ── Theme toggle ──
