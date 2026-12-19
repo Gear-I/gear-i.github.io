@@ -2,21 +2,21 @@
    Dark is the default; html.light switches to the light palette. */
 :root {
     color-scheme: dark;
-    --bg: #0b1826;
-    --bg-deep: #081320;
-    --band: #122335;
-    --surface: #122335;
-    --line: #22364a;
-    --ink: #f5f9fc;
-    --text: #bccbd9;
-    --muted: #93a7ba;
+    --bg: #0d2219;
+    --bg-deep: #081710;
+    --band: #143024;
+    --surface: #143024;
+    --line: #274a39;
+    --ink: #f4faf6;
+    --text: #bfd1c6;
+    --muted: #98b0a2;
     --accent: #56e3cf;
     --accent-fill: #56e3cf;
-    --on-accent: #06202a;
-    --panel: #103338;
-    --panel-line: #1d4d50;
-    --glow: #0f4a5c;
-    --header-bg: rgba(10, 24, 39, .93);
+    --on-accent: #06241b;
+    --panel: #154034;
+    --panel-line: #24604e;
+    --glow: #17573f;
+    --header-bg: rgba(12, 32, 23, .93);
     --radius: 13px;
     --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
@@ -85,7 +85,7 @@ html.light .icon-moon { display: block; }
 [data-expand-photo]:focus-visible { border-radius: 50%; }
 [data-expand-photo]:hover .expand-badge { color: var(--accent); border-color: var(--accent); }
 .photo-dialog { margin: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-.photo-dialog::backdrop { background: rgb(4 12 20 / .82); }
+.photo-dialog::backdrop { background: rgb(4 16 10 / .82); }
 .photo-dialog img { width: min(88vw, 80vh, 600px); height: auto; }
 .photo-close { position: absolute; top: 10px; right: 10px; background: var(--surface); border: 1px solid var(--line); }
 
