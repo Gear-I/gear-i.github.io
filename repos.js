@@ -13,7 +13,7 @@ const FORENSIC_TOOLS = [
 ];
 const FORENSIC_TOPICS = ['dfir', 'digital-forensics', 'mobile-forensics'];
 
-// Not counted in the "GitHub stars" figure. Forks aren't either.
+// Never listed, even with a forensic topic. Forks are never listed either.
 const HIDDEN_REPOS = ['gear-i.github.io'];
 
 function isForensicTool(repo) {
@@ -56,14 +56,10 @@ function repoRowHTML(repo) {
 }
 
 function renderRepos(repos) {
-    const ownedRepos = repos.filter(repo =>
-        !repo.fork && !HIDDEN_REPOS.includes(repo.name.toLowerCase()));
-
-    const tools = ownedRepos.filter(isForensicTool);
+    const tools = repos.filter(repo =>
+        !repo.fork && !HIDDEN_REPOS.includes(repo.name.toLowerCase()) && isForensicTool(repo));
 
     document.getElementById('stat-tools').textContent = tools.length;
-    document.getElementById('stat-stars').textContent =
-        ownedRepos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
 
     const projectList = document.querySelector('.projects-list');
     // When live data arrives, keep opened rows open and keyboard focus in place.
