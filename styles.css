@@ -54,6 +54,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; text-wrap: balance; }
 
 .container { width: min(1112px, 100% - 48px); margin-inline: auto; }
 .icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tool-icon { display: block; flex: none; border-radius: 22%; }
 .text-link { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--accent-fill); color: var(--on-accent); border-radius: 8px; }

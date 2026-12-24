@@ -1,35 +1,40 @@
 // ── GitHub repos: saved snapshot first, then live data via the Cloudflare Worker proxy ──
 
-// The Tools list shows only digital forensics tools: the repos named here, plus
-// any repo with one of the topics below on GitHub. Names are lowercase.
-// To add a new tool, give its repo the "dfir" topic or add its name here.
-const FORENSIC_TOOLS = [
-    'corrobora',
-    'corrobora-verify',
-    'corrobora-mobile',
-    'chronoscope',
-    'chat-capture-to-html',
-    'refak-rapid-evidence-forensic-acquisition-kit-',
-];
-const FORENSIC_TOPICS = ['dfir', 'digital-forensics', 'mobile-forensics'];
+// The Tools list shows your own repos that are about digital forensics. A new repo
+// is picked up by itself when its name, description or topics on GitHub mention
+// "forensic", "DFIR" or "incident response".
+const FORENSIC_WORDS = /forensic|\bdfir\b|incident[\s-]response/i;
 
-// Never listed, even with a forensic topic. Forks are never listed either.
+// Forensic tools whose GitHub text uses none of those words. Names are lowercase.
+const ALSO_FORENSIC = ['chronoscope'];
+
+// Never listed, even when the text matches. Forks are never listed either.
 const HIDDEN_REPOS = ['gear-i.github.io'];
 
 function isForensicTool(repo) {
-    return FORENSIC_TOOLS.includes(repo.name.toLowerCase())
-        || (repo.topics || []).some(topic => FORENSIC_TOPICS.includes(topic));
+    const text = [repo.name, repo.description || '', ...(repo.topics || [])].join(' ');
+    return ALSO_FORENSIC.includes(repo.name.toLowerCase()) || FORENSIC_WORDS.test(text);
 }
 
-// Per-repo icon shown next to the name (case-insensitive match on repo name).
-// Add an entry here any time you want a specific repo to get its own icon —
-// anything not listed falls back to DEFAULT_REPO_ICON.
-const REPO_ICONS = {
-    'corrobora': '🛡️',
+// Icon files in imgs/tools, by lowercase repo name. A tool that isn't listed
+// here gets DEFAULT_TOOL_ICON.
+const TOOL_ICONS = {
+    'corrobora': 'corrobora.png',
+    'corrobora-autopsy': 'corrobora-autopsy.svg',
+    'corrobora-verify': 'corrobora-verify.png',
+    'corrobora-mobile': 'corrobora-mobile.png',
+    'chronoscope': 'chronoscope.png',
+    'chat-capture-to-html': 'chat-capture-to-html.svg',
+    'refak-rapid-evidence-forensic-acquisition-kit-': 'refak.svg',
 };
-const DEFAULT_REPO_ICON = '📦';
+const DEFAULT_TOOL_ICON = 'default.svg';
 
-const REPO_FEED_URL = 'https://gear.ddenoon748.workers.dev';
+// Tried in order. The worker sometimes hits GitHub's request limit, so the
+// visitor's browser then asks GitHub directly.
+const REPO_FEED_URLS = [
+    'https://gear.ddenoon748.workers.dev',
+    'https://api.github.com/users/Gear-I/repos?sort=updated&per_page=100',
+];
 
 // Feed values are outside text, so escape them.
 function escapeHTML(value) {
@@ -37,11 +42,11 @@ function escapeHTML(value) {
 }
 
 function repoRowHTML(repo) {
-    const icon = REPO_ICONS[repo.name.toLowerCase()] || DEFAULT_REPO_ICON;
+    const icon = TOOL_ICONS[repo.name.toLowerCase()] || DEFAULT_TOOL_ICON;
     const tags = (repo.topics || []).map(topic => `<span class="tag">${escapeHTML(topic)}</span>`).join('');
     return `
         <summary>
-            <span class="repo-icon" aria-hidden="true">${icon}</span>
+            <img class="tool-icon" src="imgs/tools/${icon}" width="48" height="48" alt="" />
             <span class="repo-text">
                 <span class="repo-name">${escapeHTML(repo.name)}</span>
                 <span class="repo-meta">${escapeHTML(repo.language || '')}</span>
@@ -82,14 +87,18 @@ function renderRepos(repos) {
 
 async function loadRepos() {
     renderRepos(REPO_SNAPSHOT);
-    try {
-        const response = await fetch(REPO_FEED_URL);
-        if (!response.ok) throw new Error(`Repo feed responded with ${response.status}`);
-        const repos = await response.json();
-        if (!Array.isArray(repos) || !repos.length) throw new Error('Repo feed was empty');
-        renderRepos(repos);
-    } catch (error) {
-        console.warn('Live repo data unavailable, showing the saved copy:', error);
+    for (const url of REPO_FEED_URLS) {
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Repo feed responded with ${response.status}`);
+            const repos = await response.json();
+            if (!Array.isArray(repos) || !repos.length) throw new Error('Repo feed was empty');
+            renderRepos(repos);
+            return;
+        } catch (error) {
+            console.warn(`No repo data from ${url}:`, error);
+        }
     }
+    console.warn('Live repo data unavailable, showing the saved copy.');
 }
 document.addEventListener('DOMContentLoaded', loadRepos);

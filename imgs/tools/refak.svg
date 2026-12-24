@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#0b1c33"/>
+  <!-- USB stick -->
+  <rect x="100" y="30" width="56" height="50" rx="6" fill="#c9d3df"/>
+  <rect x="112" y="46" width="11" height="14" rx="2" fill="#0b1c33"/>
+  <rect x="133" y="46" width="11" height="14" rx="2" fill="#0b1c33"/>
+  <rect x="76" y="76" width="104" height="150" rx="20" fill="#2f8fe0"/>
+  <!-- rapid response bolt -->
+  <path d="M137 98 98 158h27l-7 46 41-62h-28Z" fill="#ffc629"/>
+</svg>

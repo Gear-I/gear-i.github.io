@@ -10,7 +10,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <!-- Apply the visitor's chosen theme before first paint. Dark is the default. The old 'theme' key was saved on every visit, so it is ignored. -->
     <script>(function(){try{if(localStorage.getItem('theme-choice')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
     <style>
         /* ── Navigation ── */
         .masthead nav { display: flex; gap: 30px; }
@@ -67,8 +67,6 @@
 
         /* ── Featured project ── */
         .launcher { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 30px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: var(--radius); }
-        .launcher-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 13px; background: var(--accent-fill); color: var(--on-accent); }
-        .launcher-icon .icon { width: 34px; height: 34px; }
         .launcher h3 { font-size: 1.3rem; }
         .launcher-sub { color: var(--accent); font-weight: 600; font-size: .95rem; margin: 2px 0 8px; }
         .launcher .btn { background: var(--bg-deep); white-space: nowrap; }
@@ -82,11 +80,10 @@
         .projects-list summary::-webkit-details-marker { display: none; }
         .projects-list summary::after { content: '+'; margin-left: auto; color: var(--accent); font-size: 1.5rem; line-height: 1; }
         .projects-list details[open] summary::after { content: '\2212'; }
-        .repo-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--panel); font-size: 1.3rem; }
         .repo-text { min-width: 0; }
         .repo-name { display: block; color: var(--ink); font-weight: 650; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
         .repo-meta { display: block; min-height: 1.5em; color: var(--muted); font-size: .88rem; line-height: 1.5; }
-        .db { padding: 0 20px 20px 80px; font-size: .93rem; overflow-wrap: anywhere; }
+        .db { padding: 0 20px 20px 84px; font-size: .93rem; overflow-wrap: anywhere; }
         .db p + p, .db .tags, .db .tags + p { margin-top: 10px; }
         .db a { color: var(--accent); font-weight: 600; }
         .db a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -137,7 +134,7 @@
         /* ── Save as PDF: always print the light palette ── */
         @media print {
             :root, html.light { color-scheme: light; --bg: #fff; --bg-deep: #fff; --band: #fff; --surface: #fff; --panel: #fff; --glow: #fff; --line: #ccc; --panel-line: #ccc; --ink: #111; --text: #222; --muted: #444; --accent: #111; }
-            .masthead, .hero-waves, .hero-actions, .top-btn, .skip-link, #latest-posts, .expand-badge, .launcher-icon, .launcher .btn, .projects-list summary::after, .arrow { display: none !important; }
+            .masthead, .hero-waves, .hero-actions, .top-btn, .skip-link, #latest-posts, .expand-badge, .launcher .tool-icon, .launcher .btn, .projects-list summary::after, .arrow { display: none !important; }
             body { font-size: 10pt; }
             .container { width: 100%; }
             .hero-layout { grid-template-columns: minmax(0, 1fr) 110px; min-height: 0; padding-block: 0 16px; text-align: left; justify-items: start; }
@@ -276,7 +273,7 @@
         <section class="container block" id="featured-project">
             <div class="section-head"><h2>Featured tool</h2></div>
             <div class="launcher">
-                <span class="launcher-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                <img class="tool-icon" src="imgs/tools/corrobora.png" width="72" height="72" alt="" />
                 <div class="launcher-body">
                     <div>
                         <h3>Corrobora</h3>
@@ -366,8 +363,8 @@
     <button type="button" class="icon-btn top-btn" id="top-btn" aria-label="Back to top">↑</button>
 
     <script src="site.js"></script>
-    <script src="repos-snapshot.js?v=3"></script>
-    <script src="repos.js?v=7"></script>
+    <script src="repos-snapshot.js?v=4"></script>
+    <script src="repos.js?v=8"></script>
     <script src="blog.js?v=2"></script>
     <script>
         // ── Theme toggle ──
