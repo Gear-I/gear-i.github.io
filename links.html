@@ -10,7 +10,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <!-- Apply the visitor's chosen theme before first paint. Dark is the default. The old 'theme' key was saved on every visit, so it is ignored. -->
     <script>(function(){try{if(localStorage.getItem('theme-choice')==='light')document.documentElement.classList.add('light');}catch(e){}})();</script>
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
     <style>
         .page { width: min(680px, 100% - 40px); margin-inline: auto; padding-bottom: 64px; }
         .back-home { color: var(--accent); font-weight: 600; font-size: .95rem; white-space: nowrap; }
@@ -108,7 +108,7 @@
         <h2 class="section-label">Tools</h2>
         <div class="links">
             <a class="link" href="https://github.com/Gear-I/Corrobora" target="_blank" rel="noopener noreferrer">
-                <span class="link-emoji" aria-hidden="true">🛡️</span>
+                <img class="tool-icon" src="imgs/tools/corrobora.png" width="44" height="44" alt="" />
                 <span class="link-body">
                     <span class="link-title">Corrobora</span>
                     <span class="link-sub">Cross-artifact validation framework for Windows digital forensics</span>

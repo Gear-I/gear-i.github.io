@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#0b1c33"/>
+  <!-- Corrobora "C" ring -->
+  <path d="M190 74 A82 82 0 1 0 190 182" fill="none" stroke="#2f8fe0" stroke-width="26" stroke-linecap="round"/>
+  <!-- plugin piece -->
+  <path d="M100 98h20a15 15 0 1 1 28 0h22v22a15 15 0 1 1 0 28v22h-70Z" fill="#f4f7fb"/>
+  <path d="m115 136 13 13 25-27" fill="none" stroke="#1f9d63" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
