@@ -1,5 +1,5 @@
 /**
- * Latest posts from the Blogger research blog, rendered as cards.
+ * Latest posts from The Corrobora Briefing (hosted on Blogger), rendered as cards.
  *
  * Used by index.html and links.html. Any element with [data-blog-feed] is
  * filled with up to data-count post cards (default 4); the closest
@@ -11,7 +11,7 @@
  * page. Every value from the feed is written with textContent, never as HTML.
  */
 (function () {
-    const BLOG_URL = 'https://ddenoon.blogspot.com';
+    const BLOG_URL = 'https://briefing.corroboratechnologies.com';
     const CALLBACK = '__ddBlogFeed';
 
     // Feed summaries are plain text with HTML entities (&nbsp; etc.).
@@ -23,6 +23,10 @@
         let s = decode(raw).replace(/\s+/g, ' ').trim();
         // Drop the image-credit line and bare "Introduction" heading that open some posts.
         s = s.replace(/^Note:\s*Image was created by .*?Version\s*/i, '').replace(/^Introduction\s+/i, '');
+        // Drop the issue line that opens each Briefing edition.
+        s = s.replace(/^The Corrobora Briefing\s*\|\s*Issue\s*\d+\s*\|\s*[A-Z][a-z]+\s+\d{4}\s*/, '');
+        // The feed drops paragraph breaks, which glues sentences together ("LLC.The").
+        s = s.replace(/([a-z]{2}|[A-Z]{2})([.!?])(?=[A-Z][a-z]*\s)/g, '$1$2 ');
         return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:.-]+\S*$/, '') + '…' : s;
     }
 
@@ -45,7 +49,7 @@
         a.rel = 'noopener noreferrer';
 
         const top = el('span', 'feat-top');
-        top.appendChild(el('span', 'feat-kind', 'Blog'));
+        top.appendChild(el('span', 'feat-kind', 'Briefing'));
         // Only call the newest post "New" while it actually is.
         if (isNewest && Date.now() - published < 30 * 86400000) top.appendChild(el('span', 'feat-badge', 'New'));
 
